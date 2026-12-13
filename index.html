@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark" data-anim="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tavern Cafe &amp; Roastery — Interactive Specialty Coffee &amp; Bistro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <!-- Ambient Animated Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="ambient-orb orb-1"></span>
+    <span class="ambient-orb orb-2"></span>
+    <span class="ambient-orb orb-3"></span>
+  </div>
+
+  <!-- =========================================================
+       GUEST / INITIAL LANDING EXPERIENCE (Before Login)
+       ========================================================= -->
+  <div id="guest-app" class="guest-app">
+    <!-- Top Navbar -->
+    <header class="guest-navbar" id="guest-navbar">
+      <div class="container nav-inner">
+        <a href="#sec-dashboard" class="brand-logo">
+          <img src="assets/tavern-logo.svg" alt="Logo Tavern Cafe" class="brand-logo-img" />
+          <span class="brand-text">
+            <strong>Tavern</strong>
+            <small>Cafe &amp; Roastery</small>
+          </span>
+        </a>
+
+        <nav class="guest-nav-links" id="guest-nav-links" aria-label="Navigasi Utama">
+          <a href="#sec-dashboard" class="nav-link active">Dashboard</a>
+          <a href="#sec-about" class="nav-link">About Us</a>
+          <a href="#sec-best-menu" class="nav-link">Best Menu</a>
+          <a href="#sec-discount" class="nav-link">Discount</a>
+          <a href="#sec-service" class="nav-link">Service</a>
+          <a href="#sec-reservation" class="nav-link">Reservasi</a>
+          <a href="#sec-location" class="nav-link">Location</a>
+          <a href="#sec-contact" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="toggle-pill" id="guest-anim-toggle" title="Toggle Animasi" aria-pressed="true">
+            <span class="toggle-dot"></span>
+            <span class="hide-sm">Animasi</span>
+          </button>
+          <button type="button" class="icon-btn theme-toggle-btn" title="Ganti Tema Gelap/Terang" aria-label="Ganti Tema">
+            <span class="theme-icon"></span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm hide-xs" data-open-auth="login">Login</button>
+          <button type="button" class="btn btn-primary btn-sm" data-open-auth="register">Register</button>
+          <button type="button" class="icon-btn hamburger-btn" id="hamburger-btn" aria-label="Buka Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Drawer for Guest -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <div class="mobile-drawer-panel">
+        <div class="drawer-head">
+          <span class="brand-logo"><img src="assets/tavern-logo.svg" alt="Logo Tavern" class="brand-logo-img" /><strong>Tavern</strong></span>
+          <button type="button" class="icon-btn" id="close-drawer-btn" aria-label="Tutup Menu">&times;</button>
+        </div>
+        <div class="drawer-links">
+          <a href="#sec-dashboard" class="drawer-link">Dashboard</a>
+          <a href="#sec-about" class="drawer-link">About Us</a>
+          <a href="#sec-best-menu" class="drawer-link">Best Menu</a>
+          <a href="#sec-discount" class="drawer-link">Discount</a>
+          <a href="#sec-service" class="drawer-link">Service</a>
+          <a href="#sec-reservation" class="drawer-link">Pemesanan Reservasi</a>
+          <a href="#sec-location" class="drawer-link">Location</a>
+          <a href="#sec-contact" class="drawer-link">Contact</a>
+        </div>
+        <div class="drawer-auth">
+          <button type="button" class="btn btn-ghost btn-block" data-open-auth="login">Login Member</button>
+          <button type="button" class="btn btn-primary btn-block" data-open-auth="register">Daftar Akun Baru</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. DASHBOARD (HERO) -->
+    <section id="sec-dashboard" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-pill">
+            <span class="pulse-dot"></span>
+            <span>Buka Hari Ini • 07:00 – 23:30 WIB</span>
+          </div>
+          <h1 class="hero-title">
+            Ritual Kopi Hangat &amp; Sajian <span class="text-gradient">Artisanal Tavern</span>
+          </h1>
+          <p class="hero-subtitle">
+            Nikmati 68 menu Nusantara &amp; kopi favorit harga bersahabat mulai Rp 10.000: <strong>20 Minuman Kopi</strong>, <strong>12 Non-Coffee</strong>,
+            <strong>16 Makanan</strong>, dan <strong>20 Snack</strong>. Pesan langsung dari meja atau antar ke rumah setelah login.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary btn-lg" id="hero-order-btn">
+              Mulai Pesan Menu
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+            <a href="#sec-best-menu" class="btn btn-outline btn-lg">Lihat Best Menu</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-chip">
+              <strong class="counter" data-target="20">20</strong>
+              <span>Minuman Kopi</span>
+            </div>
+            <div class="stat-chip">
+              <strong class="counter" data-target="12">12</strong>
+              <span>Non-Coffee</span>
+            </div>
+            <div class="stat-chip">
+              <strong class="counter" data-target="16">16</strong>
+              <span>Makanan</span>
+            </div>
+            <div class="stat-chip">
+              <strong class="counter" data-target="20">20</strong>
+              <span>Snack &amp; Pastry</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-showcase-card tilt-card">
+            <div class="showcase-header">
+              <div class="showcase-brand-badge">
+                <img src="assets/tavern-logo.svg" alt="Logo Tavern" class="showcase-logo-img" />
+                <span class="badge-live">Buka Sekarang</span>
+              </div>
+              <div class="vibe-switch" role="group" aria-label="Suasana Tavern">
+                <button type="button" class="vibe-btn active" data-vibe="morning">Kopi Pagi</button>
+                <button type="button" class="vibe-btn" data-vibe="night">Nongkrong Malam</button>
+              </div>
+            </div>
+            <div class="showcase-cup-stage" id="hero-vibe-stage">
+              <div class="steam-cluster" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <svg viewBox="0 0 240 200" class="hero-cup-svg" aria-hidden="true">
+                <defs>
+                  <radialGradient id="heroGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#D99B52" stop-opacity="0.5"/>
+                    <stop offset="100%" stop-color="#D99B52" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="120" cy="108" r="84" fill="url(#heroGlow)"/>
+                <ellipse cx="120" cy="166" rx="68" ry="12" fill="rgba(0,0,0,0.35)"/>
+                <path d="M68 78 H168 L156 148 C154 160 140 166 118 166 C96 166 82 160 80 148 Z" fill="#8B4513" stroke="#F6E6D0" stroke-width="3"/>
+                <path d="M166 90 C190 90 192 128 162 132" fill="none" stroke="#F6E6D0" stroke-width="5" stroke-linecap="round"/>
+                <ellipse cx="118" cy="78" rx="50" ry="11" fill="#EAD2B5"/>
+                <path d="M104 78 Q118 67 132 78 Q118 87 104 78 Z" fill="#5C3A21"/>
+              </svg>
+              <div class="showcase-caption" id="hero-vibe-caption">
+                <strong>Es Kopi Susu Gula Aren</strong>
+                <span>Favorit Harian • Rp 18.000 • 4.9 ★</span>
+              </div>
+            </div>
+            <div class="showcase-footer">
+              <div class="mini-feature">
+                <span>Meja 01–20</span>
+                <small>Dine-in Pintar</small>
+              </div>
+              <div class="mini-feature">
+                <span>QRIS &amp; E-Wallet</span>
+                <small>Bayar Kilat</small>
+              </div>
+              <div class="mini-feature">
+                <span>Delivery</span>
+                <small>Antar ke Rumah</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT US -->
+    <section id="sec-about" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Tentang Kami</span>
+          <h2>Kehangatan Ruang Ketiga Bernama <span class="text-gradient">Tavern</span></h2>
+          <p>Lebih dari sekadar kedai kopi — Tavern memadukan biji kopi sangrai lokal terbaik, dapur bistro hangat, dan atmosfer nyaman untuk bekerja maupun berkumpul.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-tabs-card reveal">
+            <div class="segmented-toggle" id="about-tabs" role="tablist">
+              <button type="button" class="seg-btn active" data-about="story">Cerita Kami</button>
+              <button type="button" class="seg-btn" data-about="craft">Roastery Craft</button>
+              <button type="button" class="seg-btn" data-about="space">4 Zona Nyaman</button>
+            </div>
+            <div class="about-tab-body" id="about-tab-body">
+              <!-- Populated dynamically for interactive transitions -->
+            </div>
+          </div>
+
+          <div class="about-metrics-grid reveal">
+            <div class="glass-stat">
+              <span class="stat-num">100%</span>
+              <h4>Arabika Nusantara</h4>
+              <p>Gayo, Toraja, Flores &amp; Kintamani dipanggang segar tiap minggu di roastery kami.</p>
+            </div>
+            <div class="glass-stat">
+              <span class="stat-num">68</span>
+              <h4>Kreasi Menu Kurasi</h4>
+              <p>20 kopi, 12 non-coffee, 16 hidangan utama, dan 20 snack pastry hangat.</p>
+            </div>
+            <div class="glass-stat">
+              <span class="stat-num">4.9★</span>
+              <h4>Rating Pengunjung</h4>
+              <p>Dipercaya lebih dari 18.000 pelanggan setia untuk ngopi, WFC, &amp; acara spesial.</p>
+            </div>
+            <div class="glass-stat">
+              <span class="stat-num">20</span>
+              <h4>Meja Interaktif</h4>
+              <p>Pilih meja Indoor, Garden Patio, Rooftop Lounge, hingga VIP Room.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BEST MENU -->
+    <section id="sec-best-menu" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Best Menu</span>
+          <h2>Sajian Paling Dicari di Tavern</h2>
+          <p>Intip menu unggulan kami. Untuk melihat seluruh 68 menu dan melakukan pemesanan, silakan login atau daftar akun member.</p>
+        </div>
+
+        <div class="filter-bar reveal" id="guest-menu-filters">
+          <button type="button" class="filter-pill active" data-cat="best">Best Sellers</button>
+          <button type="button" class="filter-pill" data-cat="coffee">Minuman Kopi (20)</button>
+          <button type="button" class="filter-pill" data-cat="non-coffee">Non-Coffee (12)</button>
+          <button type="button" class="filter-pill" data-cat="food">Makanan (16)</button>
+          <button type="button" class="filter-pill" data-cat="snack">Snack (20)</button>
+        </div>
+
+        <div class="menu-grid" id="guest-best-menu-grid"></div>
+
+        <div class="auth-cta-banner reveal">
+          <div>
+            <h3>Ingin Memesan Semua 68 Menu &amp; Gunakan Promo?</h3>
+            <p>Login atau buat akun gratis untuk mengakses menu lengkap, simpan E-Wallet, QRIS instan, dan pesan antar ke rumah.</p>
+          </div>
+          <div class="cta-banner-actions">
+            <button type="button" class="btn btn-primary" data-open-auth="login">Login untuk Memesan</button>
+            <button type="button" class="btn btn-outline" data-open-auth="register">Daftar Member</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DISCOUNT -->
+    <section id="sec-discount" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Discount &amp; Promo</span>
+          <h2>Penawaran Spesial Hari Ini</h2>
+          <p>Klik klaim kode promo favoritmu. Promo otomatis siap dipakai di keranjang setelah Anda login!</p>
+        </div>
+        <div class="discount-grid" id="guest-discount-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. SERVICE -->
+    <section id="sec-service" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Service</span>
+          <h2>Layanan Lengkap Untuk Pengalaman Terbaik</h2>
+          <p>Dari ngopi santai di meja hingga pengantaran hangat ke rumah Anda.</p>
+        </div>
+        <div class="service-grid" id="guest-service-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. PEMESANAN RESERVASI (Guest Preview) -->
+    <section id="sec-reservation" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Pemesanan Reservasi</span>
+          <h2>Amankan Meja Favorit Anda di Tavern</h2>
+          <p>Isi rencana kunjungan Anda. Konfirmasi reservasi memerlukan login atau pendaftaran akun terlebih dahulu.</p>
+        </div>
+
+        <div class="reservation-preview-grid reveal">
+          <form class="glass-card form-grid" id="guest-reservation-form">
+            <div class="form-row-2">
+              <div class="field">
+                <label for="gr-date">Tanggal Kunjungan</label>
+                <input type="date" id="gr-date" required />
+              </div>
+              <div class="field">
+                <label for="gr-time">Jam Kedatangan</label>
+                <select id="gr-time" required>
+                  <option value="09:00">09:00 WIB</option>
+                  <option value="12:00">12:00 WIB</option>
+                  <option value="15:30">15:30 WIB</option>
+                  <option value="19:00" selected>19:00 WIB</option>
+                  <option value="20:30">20:30 WIB</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="gr-guests">Jumlah Tamu</label>
+                <input type="number" id="gr-guests" min="1" max="12" value="2" required />
+              </div>
+              <div class="field">
+                <label for="gr-zone">Zona Tempat Duduk</label>
+                <select id="gr-zone" required>
+                  <option value="Indoor Cozy">Indoor Cozy (AC)</option>
+                  <option value="Window Bar">Window Bar</option>
+                  <option value="Garden Patio">Garden Patio</option>
+                  <option value="Rooftop Lounge">Rooftop Lounge</option>
+                  <option value="VIP Room">VIP Room (Max 12)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="gr-notes">Catatan Khusus (Opsional)</label>
+              <input type="text" id="gr-notes" placeholder="Contoh: Dekat colokan, kejutan ulang tahun..." />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">
+              Lanjutkan Reservasi (Login / Register)
+            </button>
+          </form>
+
+          <div class="glass-card reservation-info-panel">
+            <h3>Denah Area &amp; Kapasitas</h3>
+            <p class="muted">Intip ketersediaan 20 meja kami secara langsung:</p>
+            <div class="zone-legend">
+              <span><i class="dot avail"></i> Tersedia</span>
+              <span><i class="dot occ"></i> Terisi</span>
+            </div>
+            <div id="guest-table-preview"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. LOCATION -->
+    <section id="sec-location" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Location</span>
+          <h2>Temukan Tavern Cafe</h2>
+          <p>Berlokasi strategis di kawasan Kemang dengan area parkir luas, taman terbuka, dan akses mudah.</p>
+        </div>
+
+        <div class="location-grid reveal">
+          <div class="interactive-map-card">
+            <div class="map-header">
+              <strong>Peta Interaktif Area Tavern</strong>
+              <span class="badge-open">Buka Sekarang</span>
+            </div>
+            <div class="stylized-map" id="stylized-map">
+              <div class="map-road road-h">Jl. Kemang Raya</div>
+              <div class="map-road road-v">Jl. Bangka IX</div>
+              <button type="button" class="map-pin pin-main active" data-loc="tavern">
+                <span class="pin-pulse"></span>
+                <strong>Tavern Cafe</strong>
+              </button>
+              <button type="button" class="map-pin pin-mrt" data-loc="mrt">Stasiun MRT (6 mnt)</button>
+              <button type="button" class="map-pin pin-park" data-loc="park">Area Parkir Valet</button>
+              <button type="button" class="map-pin pin-park2" data-loc="garden">Taman Selatan</button>
+            </div>
+            <div class="map-detail-box" id="map-detail-box">
+              <strong>Tavern Cafe &amp; Roastery — Flagship Store</strong>
+              <p>Jl. Kemang Raya No. 48, Jakarta Selatan 12730 • Parkir mobil &amp; motor tersedia gratis untuk member.</p>
+            </div>
+          </div>
+
+          <div class="glass-card location-hours-card">
+            <h3>Jam Operasional &amp; Akses</h3>
+            <ul class="hours-list">
+              <li><span>Senin – Kamis</span><strong>07:00 – 23:00 WIB</strong></li>
+              <li><span>Jumat – Sabtu (Live Acoustic)</span><strong>07:00 – 24:00 WIB</strong></li>
+              <li><span>Minggu</span><strong>07:30 – 23:00 WIB</strong></li>
+            </ul>
+            <div class="location-highlights">
+              <div class="hl-item"><strong>Valet &amp; Parkir Luas</strong><span>Kapasitas 35 mobil &amp; 60 motor</span></div>
+              <div class="hl-item"><strong>Delivery Radius 12 km</strong><span>Pengantaran cepat dari dapur Tavern</span></div>
+            </div>
+            <button type="button" class="btn btn-outline btn-block" id="copy-address-btn">Salin Alamat Lengkap</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACT -->
+    <section id="sec-contact" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Contact</span>
+          <h2>Hubungi Tim Tavern</h2>
+          <p>Punya pertanyaan acara privat, kemitraan kopi, atau masukan layanan? Kirim pesan langsung kepada kami.</p>
+        </div>
+
+        <div class="contact-grid reveal">
+          <form class="glass-card form-grid" id="contact-form">
+            <div class="form-row-2">
+              <div class="field">
+                <label for="ct-name">Nama Anda</label>
+                <input type="text" id="ct-name" placeholder="Nama lengkap" required />
+              </div>
+              <div class="field">
+                <label for="ct-email">Email</label>
+                <input type="email" id="ct-email" placeholder="nama@email.com" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="ct-topic">Topik</label>
+              <select id="ct-topic">
+                <option value="Reservasi Acara">Reservasi Acara / Private Party</option>
+                <option value="Saran & Masukan">Saran &amp; Masukan</option>
+                <option value="Kerja Sama">Kerja Sama &amp; Biji Kopi</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ct-msg">Pesan</label>
+              <textarea id="ct-msg" rows="3" placeholder="Tulis pesan Anda di sini..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Kirim Pesan</button>
+          </form>
+
+          <div class="contact-side">
+            <div class="glass-card contact-channels">
+              <h3>Kanal Resmi</h3>
+              <div class="channel-row"><span>WhatsApp Concierge</span><strong>+62 811-8899-2026</strong></div>
+              <div class="channel-row"><span>Instagram</span><strong>@taverncafe.id</strong></div>
+              <div class="channel-row"><span>Email</span><strong>hello@tavern.id</strong></div>
+            </div>
+
+            <div class="glass-card faq-card">
+              <h3>FAQ Cepat</h3>
+              <div class="faq-item">
+                <button type="button" class="faq-q">Bagaimana cara memesan menu Tavern?<span>+</span></button>
+                <div class="faq-a">Silakan Login atau Register terlebih dahulu. Setelah masuk ke Dashboard Member, Anda bisa memesan 68 menu untuk Dine-in (input nomor meja) maupun Delivery ke rumah.</div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-q">Metode pembayaran apa saja yang tersedia?<span>+</span></button>
+                <div class="faq-a">Kami mendukung QRIS instan, E-Wallet (bisa disimpan di akun), Kartu Debit/Kredit, dan Tunai.</div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-q">Apakah semua menu Tavern halal?<span>+</span></button>
+                <div class="faq-a">Ya, 100% bahan makanan dan minuman di Tavern menggunakan bahan halal tersertifikasi dan bebas alkohol.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand-wrap">
+          <img src="assets/tavern-logo.svg" alt="Logo Tavern Cafe" class="brand-logo-img" />
+          <div>
+            <strong>Tavern Cafe &amp; Roastery</strong>
+            <p>Jl. Kemang Raya No. 48, Jakarta Selatan • Kopi enak, makanan hangat, harga bersahabat.</p>
+          </div>
+        </div>
+        <div class="footer-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-open-auth="login">Login</button>
+          <button type="button" class="btn btn-primary btn-sm" data-open-auth="register">Register</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       LOGGED-IN MEMBER DASHBOARD (Completely Distinct App Shell)
+       ========================================================= -->
+  <div id="member-app" class="member-app hidden">
+    <!-- Member Sidebar (Desktop) -->
+    <aside class="member-sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/tavern-logo.svg" alt="Logo Tavern" class="brand-logo-img" />
+        <div>
+          <strong>Tavern</strong>
+          <small>Member Hub</small>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Dashboard Member">
+        <button type="button" class="side-link active" data-mview="menu">
+          <span class="side-icon" data-icon="coffee"></span>
+          <span>Menu Cafe</span>
+          <span class="side-pill">68</span>
+        </button>
+        <button type="button" class="side-link" data-mview="cart">
+          <span class="side-icon" data-icon="cart"></span>
+          <span>Keranjang</span>
+          <span class="side-pill badge-accent" id="side-cart-count">0</span>
+        </button>
+        <button type="button" class="side-link" data-mview="orders">
+          <span class="side-icon" data-icon="history"></span>
+          <span>History Pemesanan</span>
+        </button>
+        <button type="button" class="side-link" data-mview="payments">
+          <span class="side-icon" data-icon="receipt"></span>
+          <span>History Pembayaran</span>
+        </button>
+        <button type="button" class="side-link" data-mview="reservations">
+          <span class="side-icon" data-icon="calendar"></span>
+          <span>Pemesanan Reservasi</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="member-profile-box">
+          <div class="avatar-circle" id="member-avatar">R</div>
+          <div class="member-meta">
+            <strong id="member-name-side">Member</strong>
+            <small id="member-email-side">member@tavern.id</small>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm btn-block" id="logout-btn-side">Keluar Akun</button>
+      </div>
+    </aside>
+
+    <!-- Member Main Workspace -->
+    <div class="member-main">
+      <!-- Member Topbar -->
+      <header class="member-topbar">
+        <div class="topbar-greeting">
+          <img src="assets/tavern-logo.svg" alt="Logo Tavern" class="brand-logo-img show-mobile" />
+          <div>
+            <h1 id="member-view-title">Menu Lengkap Tavern</h1>
+            <p id="member-greeting-sub">Selamat datang kembali! Pilih menu favorit untuk Dine-in atau Delivery.</p>
+          </div>
+        </div>
+        <div class="topbar-controls">
+          <button type="button" class="toggle-pill" id="member-anim-toggle" title="Toggle Animasi" aria-pressed="true">
+            <span class="toggle-dot"></span>
+            <span class="hide-sm">Animasi</span>
+          </button>
+          <button type="button" class="icon-btn theme-toggle-btn" title="Ganti Tema" aria-label="Ganti Tema">
+            <span class="theme-icon"></span>
+          </button>
+          <button type="button" class="cart-quick-btn" id="topbar-cart-btn">
+            <span data-icon="cart"></span>
+            <span class="hide-xs">Keranjang</span>
+            <span class="cart-count-bubble" id="topbar-cart-count">0</span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm show-mobile" id="logout-btn-top">Keluar</button>
+        </div>
+      </header>
+
+      <!-- Member Content Area -->
+      <main class="member-content">
+        <!-- VIEW 1: MENU (68 items) -->
+        <section id="view-menu" class="member-view active">
+          <!-- Member Quick Banner -->
+          <div class="member-promo-strip">
+            <div class="promo-strip-info">
+              <span class="badge-live">Member Aktif</span>
+              <strong>Promo Tersedia:</strong> Gunakan kode <code>TAVERN20</code> (20% Off), <code>TASTETAVERN</code> (-Rp12rb), atau <code>FREEDELIV</code>.
+            </div>
+            <div class="promo-strip-stats">
+              <span>20 Kopi</span> • <span>12 Non-Coffee</span> • <span>16 Makanan</span> • <span>20 Snack</span>
+            </div>
+          </div>
+
+          <!-- Menu Controls -->
+          <div class="menu-toolbar">
+            <div class="search-wrap">
+              <input type="search" id="menu-search-input" placeholder="Cari kopi, matcha, steak, croissant..." />
+            </div>
+            <div class="toolbar-toggles">
+              <label class="switch-label">
+                <input type="checkbox" id="menu-best-only" />
+                <span class="switch-ui"></span>
+                <span>Best Seller</span>
+              </label>
+              <select id="menu-sort-select" aria-label="Urutkan Menu">
+                <option value="default">Urutan Kurasi</option>
+                <option value="price-asc">Harga Terendah</option>
+                <option value="price-desc">Harga Tertinggi</option>
+                <option value="rating">Rating Tertinggi</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div class="member-cat-tabs" id="member-cat-tabs">
+            <button type="button" class="cat-tab active" data-cat="all">Semua <span class="count-pill">68</span></button>
+            <button type="button" class="cat-tab" data-cat="coffee">Minuman Kopi <span class="count-pill">20</span></button>
+            <button type="button" class="cat-tab" data-cat="non-coffee">Non-Coffee <span class="count-pill">12</span></button>
+            <button type="button" class="cat-tab" data-cat="food">Makanan <span class="count-pill">16</span></button>
+            <button type="button" class="cat-tab" data-cat="snack">Snack <span class="count-pill">20</span></button>
+          </div>
+
+          <div class="menu-grid" id="member-menu-grid"></div>
+        </section>
+
+        <!-- VIEW 2: KERANJANG & CHECKOUT -->
+        <section id="view-cart" class="member-view">
+          <div id="cart-empty-state" class="empty-state hidden">
+            <div class="empty-art">☕</div>
+            <h3>Keranjang Anda Masih Kosong</h3>
+            <p>Yuk jelajahi 68 menu minuman, makanan, dan snack hangat di Tavern!</p>
+            <button type="button" class="btn btn-primary" data-jump-view="menu">Jelajahi Menu Sekarang</button>
+          </div>
+
+          <div id="cart-filled-layout" class="checkout-layout">
+            <!-- Left Column: Items & Order Mode -->
+            <div class="checkout-left">
+              <div class="glass-card">
+                <div class="card-head-row">
+                  <h3>Daftar Pesanan</h3>
+                  <button type="button" class="btn btn-ghost btn-sm" id="clear-cart-btn">Kosongkan</button>
+                </div>
+                <div id="cart-items-list" class="cart-items-list"></div>
+              </div>
+
+              <!-- Order Type Toggle: Dine-in (Table No) vs Delivery (Home) -->
+              <div class="glass-card">
+                <h3>Pilih Layanan Pesanan</h3>
+                <div class="segmented-toggle order-type-toggle" id="order-type-toggle">
+                  <button type="button" class="seg-btn active" data-otype="dinein">
+                    Dine-in (Input Nomor Meja)
+                  </button>
+                  <button type="button" class="seg-btn" data-otype="delivery">
+                    Pesan Antar ke Rumah
+                  </button>
+                </div>
+
+                <!-- Dine-in Panel -->
+                <div id="dinein-panel" class="otype-panel">
+                  <div class="form-row-2">
+                    <div class="field">
+                      <label for="dinein-table-input">Input Nomor Meja Tavern (1 – 20)</label>
+                      <input type="number" id="dinein-table-input" min="1" max="20" value="1" placeholder="Contoh: 5" />
+                    </div>
+                    <div class="field">
+                      <label>Zona Meja Terpilih</label>
+                      <div class="selected-zone-box" id="selected-zone-box">Meja 01 • Indoor Cozy</div>
+                    </div>
+                  </div>
+                  <details class="table-picker-details">
+                    <summary>Atau Klik Denah Meja Tavern (20 Meja)</summary>
+                    <div id="checkout-table-map"></div>
+                  </details>
+                </div>
+
+                <!-- Delivery Panel -->
+                <div id="delivery-panel" class="otype-panel hidden">
+                  <div class="field">
+                    <label for="deliv-address">Alamat Lengkap Pengantaran</label>
+                    <textarea id="deliv-address" rows="2" placeholder="Jl. Contoh No. 12, RT 02/05, Kel. Kemang, Jakarta Selatan"></textarea>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="field">
+                      <label for="deliv-phone">No. HP Penerima</label>
+                      <input type="tel" id="deliv-phone" placeholder="0812xxxxxxxx" />
+                    </div>
+                    <div class="field">
+                      <label for="deliv-notes">Patokan / Catatan Kurir</label>
+                      <input type="text" id="deliv-notes" placeholder="Rumah pagar hitam, titip satpam" />
+                    </div>
+                  </div>
+                  <div class="delivery-fee-note">
+                    Biaya antar Rp 8.000 (Gratis ongkir otomatis untuk pesanan di atas Rp 75.000 atau kode <code>FREEDELIV</code>).
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Promo, Payment Methods & Summary -->
+            <div class="checkout-right">
+              <!-- Promo Card -->
+              <div class="glass-card">
+                <h3>Kode Promo</h3>
+                <div class="promo-input-row">
+                  <input type="text" id="promo-code-input" placeholder="Masukkan kode (cth: TAVERN20)" />
+                  <button type="button" class="btn btn-outline btn-sm" id="apply-promo-btn">Pakai</button>
+                </div>
+                <div class="promo-quick-chips" id="promo-quick-chips"></div>
+                <p id="promo-feedback" class="promo-feedback"></p>
+              </div>
+
+              <!-- Payment Methods Card -->
+              <div class="glass-card">
+                <h3>Metode Pembayaran</h3>
+                <div class="payment-method-tabs" id="payment-method-tabs">
+                  <button type="button" class="pay-tab active" data-pay="ewallet">E-Wallet</button>
+                  <button type="button" class="pay-tab" data-pay="qris">QRIS</button>
+                  <button type="button" class="pay-tab" data-pay="card">Kartu</button>
+                  <button type="button" class="pay-tab" data-pay="cash">Tunai</button>
+                </div>
+
+                <!-- E-Wallet Subpanel -->
+                <div class="pay-subpanel" id="pay-panel-ewallet">
+                  <div class="saved-wallets-head">
+                    <strong>E-Wallet Tersimpan</strong>
+                    <button type="button" class="link-btn" id="toggle-add-ewallet-btn">+ Tambah E-Wallet</button>
+                  </div>
+                  <div id="saved-ewallets-list" class="saved-ewallets-list"></div>
+
+                  <form id="add-ewallet-form" class="add-ewallet-box hidden">
+                    <h4>Simpan Info E-Wallet Baru</h4>
+                    <div class="form-row-2">
+                      <div class="field">
+                        <label for="ew-provider">Penyedia</label>
+                        <select id="ew-provider">
+                          <option value="gopay">GoPay</option>
+                          <option value="ovo">OVO</option>
+                          <option value="dana">DANA</option>
+                          <option value="shopeepay">ShopeePay</option>
+                          <option value="linkaja">LinkAja</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label for="ew-phone">Nomor E-Wallet / HP</label>
+                        <input type="tel" id="ew-phone" placeholder="0812xxxxxxxx" required />
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label for="ew-name">Nama Pemilik Akun</label>
+                      <input type="text" id="ew-name" placeholder="Nama sesuai akun E-Wallet" required />
+                    </div>
+                    <div class="ew-form-actions">
+                      <button type="submit" class="btn btn-primary btn-sm">Simpan ke Akun</button>
+                      <button type="button" class="btn btn-ghost btn-sm" id="cancel-add-ewallet-btn">Batal</button>
+                    </div>
+                  </form>
+                </div>
+
+                <!-- QRIS Subpanel -->
+                <div class="pay-subpanel hidden" id="pay-panel-qris">
+                  <div class="qris-preview-banner">
+                    <div>
+                      <strong>Bayar Instan dengan QRIS</strong>
+                      <p>Mendukung BCA, Mandiri, BRI, GoPay, OVO, DANA, ShopeePay. Sistem akan menampilkan QRIS dinamis sesuai nominal pesanan saat Anda menekan tombol bayar.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Card Subpanel -->
+                <div class="pay-subpanel hidden" id="pay-panel-card">
+                  <div class="virtual-card-preview" id="virtual-card-preview">
+                    <div class="vcard-chip"></div>
+                    <div class="vcard-number" id="vcard-num-disp">•••• •••• •••• ••••</div>
+                    <div class="vcard-bottom">
+                      <div>
+                        <small>PEMILIK KARTU</small>
+                        <div id="vcard-name-disp">NAMA PEMEGANG</div>
+                      </div>
+                      <div>
+                        <small>EXP</small>
+                        <div id="vcard-exp-disp">MM/YY</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-grid compact">
+                    <div class="field">
+                      <label for="card-number">Nomor Kartu Debit / Kredit</label>
+                      <input type="text" id="card-number" maxlength="19" placeholder="4532 8810 2291 4401" />
+                    </div>
+                    <div class="field">
+                      <label for="card-holder">Nama di Kartu</label>
+                      <input type="text" id="card-holder" placeholder="RAKA PRATAMA" />
+                    </div>
+                    <div class="form-row-2">
+                      <div class="field">
+                        <label for="card-exp">Masa Berlaku (MM/YY)</label>
+                        <input type="text" id="card-exp" maxlength="5" placeholder="08/29" />
+                      </div>
+                      <div class="field">
+                        <label for="card-cvv">CVV</label>
+                        <input type="password" id="card-cvv" maxlength="4" placeholder="•••" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Cash Subpanel -->
+                <div class="pay-subpanel hidden" id="pay-panel-cash">
+                  <div class="cash-info-box">
+                    <strong>Pembayaran Tunai (Cash)</strong>
+                    <p id="cash-mode-desc">Bayar langsung di kasir Tavern saat pesanan disajikan di meja Anda.</p>
+                    <div class="field">
+                      <label for="cash-note">Pecahan Uang (Opsional)</label>
+                      <select id="cash-note">
+                        <option value="Uang Pas">Uang Pas</option>
+                        <option value="Pecahan Rp 50.000">Butuh kembalian Rp 50.000</option>
+                        <option value="Pecahan Rp 100.000">Butuh kembalian Rp 100.000</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Summary & Place Order -->
+              <div class="glass-card summary-card">
+                <h3>Ringkasan Pembayaran</h3>
+                <div class="summary-rows">
+                  <div class="sum-row"><span>Subtotal</span><strong id="sum-subtotal">Rp 0</strong></div>
+                  <div class="sum-row"><span>Ongkos Kirim</span><strong id="sum-delivery">Rp 0</strong></div>
+                  <div class="sum-row discount-row"><span>Diskon Promo</span><strong id="sum-discount">- Rp 0</strong></div>
+                  <div class="sum-divider"></div>
+                  <div class="sum-row total-row"><span>Total Bayar</span><strong id="sum-total">Rp 0</strong></div>
+                </div>
+                <button type="button" class="btn btn-primary btn-lg btn-block" id="checkout-submit-btn">
+                  Bayar &amp; Buat Pesanan
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: HISTORY PEMESANAN -->
+        <section id="view-orders" class="member-view">
+          <div class="view-toolbar">
+            <div class="segmented-toggle" id="orders-filter-toggle">
+              <button type="button" class="seg-btn active" data-of="all">Semua</button>
+              <button type="button" class="seg-btn" data-of="active">Sedang Berlangsung</button>
+              <button type="button" class="seg-btn" data-of="done">Selesai</button>
+            </div>
+          </div>
+          <div id="orders-history-list" class="history-list"></div>
+        </section>
+
+        <!-- VIEW 4: HISTORY PEMBAYARAN -->
+        <section id="view-payments" class="member-view">
+          <div class="payment-summary-strip" id="payment-summary-strip"></div>
+          <div id="payments-history-list" class="history-list"></div>
+        </section>
+
+        <!-- VIEW 5: PEMESANAN RESERVASI -->
+        <section id="view-reservations" class="member-view">
+          <div class="member-reservation-grid">
+            <form class="glass-card form-grid" id="member-reservation-form">
+              <h3>Buat Reservasi Meja Baru</h3>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="mr-date">Tanggal</label>
+                  <input type="date" id="mr-date" required />
+                </div>
+                <div class="field">
+                  <label for="mr-time">Waktu</label>
+                  <select id="mr-time" required>
+                    <option value="09:00">09:00 WIB</option>
+                    <option value="12:00">12:00 WIB</option>
+                    <option value="15:30">15:30 WIB</option>
+                    <option value="19:00" selected>19:00 WIB</option>
+                    <option value="20:30">20:30 WIB</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="mr-guests">Jumlah Tamu</label>
+                  <input type="number" id="mr-guests" min="1" max="12" value="2" required />
+                </div>
+                <div class="field">
+                  <label for="mr-zone">Zona Meja</label>
+                  <select id="mr-zone" required>
+                    <option value="Indoor Cozy">Indoor Cozy</option>
+                    <option value="Window Bar">Window Bar</option>
+                    <option value="Garden Patio">Garden Patio</option>
+                    <option value="Rooftop Lounge">Rooftop Lounge</option>
+                    <option value="VIP Booth">VIP Booth</option>
+                    <option value="VIP Room">VIP Room</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label>Pilih Nomor Meja dari Denah (Opsional)</label>
+                <input type="hidden" id="mr-table-number" value="" />
+                <div id="member-table-picker"></div>
+              </div>
+              <div class="field">
+                <label for="mr-notes">Catatan Reservasi</label>
+                <input type="text" id="mr-notes" placeholder="Misal: Butuh colokan / ulang tahun" />
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Konfirmasi Reservasi</button>
+            </form>
+
+            <div class="glass-card">
+              <h3>Daftar Reservasi Anda</h3>
+              <div id="member-reservations-list" class="history-list"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- GoFood-Style Sticky Floating Cart Bar & Expandable Pop-up Sheet -->
+    <div id="gofood-cart-sheet" class="gofood-sheet-backdrop hidden" aria-hidden="true">
+      <div class="gofood-sheet-panel">
+        <div class="gofood-sheet-head">
+          <div>
+            <h3>Rincian Pesanan Anda</h3>
+            <small class="muted" id="gofood-sheet-sub">0 menu dipilih</small>
+          </div>
+          <button type="button" class="icon-btn" id="close-gofood-sheet" aria-label="Tutup Rincian">&times;</button>
+        </div>
+        <div id="gofood-sheet-items" class="gofood-sheet-items"></div>
+        <div class="gofood-sheet-foot">
+          <div>
+            <small class="muted">Total Sementara</small>
+            <strong id="gofood-sheet-total">Rp 0</strong>
+          </div>
+          <button type="button" class="btn btn-primary" id="gofood-go-checkout">Lanjut Pembayaran &rarr;</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="gofood-floating-bar" class="gofood-floating-bar hidden" role="region" aria-label="Ringkasan Pesanan Aktif">
+      <button type="button" class="gofood-bar-info" id="toggle-gofood-sheet">
+        <span class="gofood-bag-badge" id="gofood-bar-count">0</span>
+        <div class="gofood-bar-text">
+          <strong id="gofood-bar-title">0 Item di Keranjang</strong>
+          <small id="gofood-bar-items">Ketuk untuk lihat menu yang sudah dipesan</small>
+        </div>
+        <span class="gofood-chevron">▲</span>
+      </button>
+      <div class="gofood-bar-right">
+        <div class="gofood-bar-price" id="gofood-bar-price">Rp 0</div>
+        <button type="button" class="btn btn-primary btn-sm" id="gofood-pay-now-btn">Pesan &amp; Bayar</button>
+      </div>
+    </div>
+
+    <!-- Mobile Bottom Navigation for Logged-in Member -->
+    <nav class="mobile-bottom-nav" aria-label="Navigasi Mobile Member">
+      <button type="button" class="mb-btn active" data-mview="menu">
+        <span data-icon="coffee"></span>
+        <span>Menu</span>
+      </button>
+      <button type="button" class="mb-btn" data-mview="orders">
+        <span data-icon="history"></span>
+        <span>Pesanan</span>
+      </button>
+      <button type="button" class="mb-btn mb-cart-btn" data-mview="cart">
+        <span data-icon="cart"></span>
+        <span>Keranjang</span>
+        <span class="mb-badge" id="mb-cart-count">0</span>
+      </button>
+      <button type="button" class="mb-btn" data-mview="payments">
+        <span data-icon="receipt"></span>
+        <span>Bayar</span>
+      </button>
+      <button type="button" class="mb-btn" data-mview="reservations">
+        <span data-icon="calendar"></span>
+        <span>Reservasi</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- =========================================================
+       MODALS: AUTH (LOGIN / REGISTER), QRIS & RECEIPT
+       ========================================================= -->
+  <!-- Auth Modal -->
+  <div class="modal-backdrop hidden" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card auth-modal-card">
+      <button type="button" class="modal-close" data-close-modal="auth-modal" aria-label="Tutup">&times;</button>
+      <div class="auth-header">
+        <img src="assets/tavern-logo.svg" alt="Logo Tavern Cafe" class="auth-logo-img" />
+        <h2 id="auth-modal-title">Login Member Tavern</h2>
+        <p id="auth-modal-sub">Masuk untuk memesan 68 menu, pakai promo &amp; reservasi meja.</p>
+      </div>
+
+      <div class="segmented-toggle" id="auth-tabs">
+        <button type="button" class="seg-btn active" data-authtab="login">Login</button>
+        <button type="button" class="seg-btn" data-authtab="register">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="form-grid">
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" placeholder="nama@email.com" required />
+        </div>
+        <div class="field">
+          <label for="login-password">Kata Sandi</label>
+          <input type="password" id="login-password" placeholder="Masukkan kata sandi" required />
+        </div>
+        <p class="form-error" id="login-error"></p>
+        <button type="submit" class="btn btn-primary btn-block">Masuk ke Dashboard Member</button>
+        <button type="button" class="btn btn-outline btn-sm btn-block" id="fill-demo-btn">
+          Coba Cepat dengan Akun Demo (demo@tavern.id)
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="form-grid hidden">
+        <div class="field">
+          <label for="reg-name">Nama Lengkap</label>
+          <input type="text" id="reg-name" placeholder="Nama lengkap Anda" required />
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="reg-email">Email</label>
+            <input type="email" id="reg-email" placeholder="nama@email.com" required />
+          </div>
+          <div class="field">
+            <label for="reg-phone">No. HP / WhatsApp</label>
+            <input type="tel" id="reg-phone" placeholder="0812xxxxxxxx" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="reg-password">Kata Sandi (Min. 6 karakter)</label>
+          <input type="password" id="reg-password" minlength="6" placeholder="Buat kata sandi" required />
+        </div>
+        <p class="form-error" id="register-error"></p>
+        <button type="submit" class="btn btn-primary btn-block">Daftar &amp; Mulai Memesan</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- QRIS Payment Modal -->
+  <div class="modal-backdrop hidden" id="qris-modal" role="dialog" aria-modal="true" aria-labelledby="qris-modal-title">
+    <div class="modal-card qris-modal-card">
+      <button type="button" class="modal-close" data-close-modal="qris-modal" aria-label="Tutup">&times;</button>
+      <div class="qris-head">
+        <span class="qris-badge">QRIS TAVERN</span>
+        <h2 id="qris-modal-title">Scan QRIS untuk Membayar</h2>
+        <p>Tavern Cafe &amp; Roastery • NMID: ID1020304050</p>
+      </div>
+      <div class="qris-stage">
+        <div class="qris-box" id="qris-svg-mount"></div>
+        <div class="qris-scan-beam" aria-hidden="true"></div>
+      </div>
+      <div class="qris-meta">
+        <div class="qris-amount-box">
+          <span>Total Pembayaran</span>
+          <strong id="qris-amount-text">Rp 0</strong>
+        </div>
+        <div class="qris-timer-box">
+          <span>Batas Waktu</span>
+          <strong id="qris-timer-text">05:00</strong>
+        </div>
+      </div>
+      <div class="qris-actions">
+        <button type="button" class="btn btn-primary btn-block btn-lg" id="confirm-qris-paid-btn">
+          Konfirmasi Pembayaran QRIS Selesai
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Confirmation Pop-up Modal -->
+  <div class="modal-backdrop hidden" id="payment-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="pay-confirm-title">
+    <div class="modal-card confirm-modal-card">
+      <button type="button" class="modal-close" data-close-modal="payment-confirm-modal" aria-label="Tutup">&times;</button>
+      <div class="confirm-head">
+        <img src="assets/tavern-logo.svg" alt="Logo Tavern" class="auth-logo-img" />
+        <h2 id="pay-confirm-title">Konfirmasi Pembayaran</h2>
+        <p class="muted">Periksa kembali detail pesanan Anda sebelum membayar.</p>
+      </div>
+      <div id="pay-confirm-details" class="confirm-details-box"></div>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-outline" data-close-modal="payment-confirm-modal">Periksa Lagi</button>
+        <button type="button" class="btn btn-primary" id="confirm-pay-proceed-btn">Ya, Konfirmasi &amp; Bayar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Success & Ask Reorder Pop-up Modal -->
+  <div class="modal-backdrop hidden" id="order-success-modal" role="dialog" aria-modal="true" aria-labelledby="order-success-title">
+    <div class="modal-card success-modal-card">
+      <button type="button" class="modal-close" data-close-modal="order-success-modal" aria-label="Tutup">&times;</button>
+      <div class="success-icon-ring">✓</div>
+      <h2 id="order-success-title">Pesanan Berhasil Dibuat!</h2>
+      <p class="muted" id="order-success-meta">Pesanan Anda sedang disiapkan oleh barista &amp; dapur Tavern.</p>
+      <div class="reorder-ask-box">
+        <strong>Apakah Anda ingin memesan lagi?</strong>
+        <p class="muted">Anda bisa langsung kembali ke daftar menu untuk menambah pesanan lain atau memantau status pesanan.</p>
+      </div>
+      <div class="success-actions">
+        <button type="button" class="btn btn-primary btn-block" id="success-order-again-btn">Ya, Pesan Menu Lagi</button>
+        <button type="button" class="btn btn-outline btn-block" id="success-view-orders-btn">Tidak, Lihat Status Pesanan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Receipt Modal -->
+  <div class="modal-backdrop hidden" id="receipt-modal" role="dialog" aria-modal="true" aria-labelledby="receipt-modal-title">
+    <div class="modal-card receipt-modal-card">
+      <button type="button" class="modal-close" data-close-modal="receipt-modal" aria-label="Tutup">&times;</button>
+      <div id="receipt-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/components.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

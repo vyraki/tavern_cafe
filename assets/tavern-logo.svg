@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none">
+  <defs>
+    <linearGradient id="tavernBg" x1="0" y1="0" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3A2214"/>
+      <stop offset="100%" stop-color="#170E09"/>
+    </linearGradient>
+    <linearGradient id="tavernGold" x1="25" y1="20" x2="155" y2="160" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6D59B"/>
+      <stop offset="50%" stop-color="#D99B52"/>
+      <stop offset="100%" stop-color="#A66321"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="168" height="168" rx="40" fill="url(#tavernBg)" stroke="url(#tavernGold)" stroke-width="5"/>
+  <circle cx="90" cy="90" r="68" stroke="url(#tavernGold)" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.55"/>
+  <!-- Tavern Arch Roof -->
+  <path d="M40 76 L90 36 L140 76" stroke="url(#tavernGold)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 76 V132 H128 V76" stroke="url(#tavernGold)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+  <!-- Steam -->
+  <path d="M77 65 Q73 56 79 49" stroke="#F6D59B" stroke-width="3" stroke-linecap="round"/>
+  <path d="M90 62 Q94 52 88 44" stroke="#F6D59B" stroke-width="3" stroke-linecap="round"/>
+  <path d="M103 65 Q107 56 101 49" stroke="#F6D59B" stroke-width="3" stroke-linecap="round"/>
+  <!-- Coffee Cup -->
+  <path d="M64 76 H112 L106 112 C105 119 98 123 88 123 C78 123 71 119 70 112 Z" fill="url(#tavernGold)"/>
+  <path d="M111 83 C122 83 123 102 109 104" stroke="url(#tavernGold)" stroke-width="4.5" stroke-linecap="round"/>
+  <ellipse cx="88" cy="76" rx="24" ry="5" fill="#FFF3E0"/>
+  <!-- Brand Lettermark -->
+  <text x="90" y="148" text-anchor="middle" fill="#F6D59B" font-family="Georgia, serif" font-weight="700" font-size="18" letter-spacing="4">TAVERN</text>
+</svg>
